@@ -1,0 +1,6 @@
+[profile default]
+region = us-east-1
+
+[profile account_b]
+role_arn = arn:aws:iam::545063352715:role/TNrole
+credential_source = Ec2InstanceMetadata

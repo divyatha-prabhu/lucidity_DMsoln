@@ -1,0 +1,21 @@
+plugin: amazon.aws.aws_ec2
+regions:
+  - us-east-1
+aws_profile: default
+strict: False
+
+include_extra_auth_info: yes
+
+compose:
+  ansible_host: instance_id
+  ansible_connection: "aws_ssm"
+  ansible_aws_ssm_region: "'us-east-1'"
+  ansible_aws_ssm_bucket_name: "'ansiblebckt'"
+  ansible_user: tags.OS_User | default('ssm-user')
+
+  aws_account_id: tower_metadata.account_id
+
+keyed_groups:
+  - key: tags.OS_User
+    prefix: user
+    separator: "_"

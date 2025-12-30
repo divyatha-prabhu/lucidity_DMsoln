@@ -1,0 +1,42 @@
+---
+- name: Multi-Account Management & New Relic Installation via SSM
+  hosts: all
+  connection: aws_ssm
+  gather_facts: yes
+  become: yes  # Required for agent installation
+
+  vars:
+    # 1. Dynamic S3 Bucket for SSM file transfer
+    ansible_aws_ssm_bucket_name: "ansiblebckt"
+    ansible_aws_ssm_region: "us-east-1"
+
+    # 2. New Relic Installation Targets
+    targets:
+      - infrastructure
+      - logs
+
+  # 3. Inject Encrypted Vault Credentials into Environment
+  environment:
+    NEW_RELIC_API_KEY: "{{ vault_new_relic_api_key }}"
+    NEW_RELIC_ACCOUNT_ID: "{{ vault_new_relic_account_id }}"
+    NEW_RELIC_REGION: "US"
+
+  tasks:
+    # --- SECTION 1: VERIFICATION (Your requirement) ---
+    - name: Verify dynamic user connection
+      ansible.builtin.command: whoami
+      register: current_user
+      changed_when: false
+
+    - name: Print Connection Details
+      ansible.builtin.debug:
+        msg: 
+          - "Instance ID: {{ inventory_hostname }}"
+          - "Hostname: {{ ansible_hostname }}"
+          - "AWS Account: {{ aws_account_id | default('Unknown') }}"
+          - "Connected as User: {{ current_user.stdout }}"
+
+    # --- SECTION 2: INSTALLATION ---
+    - name: Execute New Relic Installation Role
+      include_role:
+        name: newrelic.newrelic_install
