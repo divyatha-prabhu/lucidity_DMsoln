@@ -1,8 +1,8 @@
-# AWS Multi-Account New Relic Agent Deployment
+# AWS Multi-Account Disk Monitoring Scalable Solution
 
 This project orchestrates the automated deployment of the New Relic Infrastructure Agent across EC2 instances in multiple AWS accounts using **Ansible** and **AWS Systems Manager (SSM)**.
 
-It demonstrates a secure, agentless architecture where a Master Node in a management account pushes configuration playbooks to target accounts via S3, using Ansible Vault to protect sensitive New Relic ingest keys.
+It demonstrates a secure, scalable architecture where a Master Node in a management account pushes configuration playbooks to target instances using S3. New Relic agents are installed via playbooks for disk monitoring, Ansible Vault has been used to protect sensitive New Relic ingest keys.
 
 ## Architecture
 
